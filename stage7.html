@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 7 - Hidden Key</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:600px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+
+.header{
+    background:linear-gradient(135deg,#14b8a6,#0f766e);
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.content{
+    padding:30px;
+}
+
+.riddle{
+    background:#f0fdfa;
+    border-left:6px solid #14b8a6;
+    padding:20px;
+    border-radius:15px;
+    line-height:2;
+    font-size:18px;
+    color:#334155;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:2px solid #cbd5e1;
+    border-radius:12px;
+    font-size:18px;
+    text-align:center;
+}
+
+input:focus{
+    outline:none;
+    border-color:#14b8a6;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#14b8a6;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+#msg{
+    margin-top:20px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    color:#64748b;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="header">
+        <h1>🔓 STAGE 7</h1>
+        <p>Find The Hidden Key</p>
+    </div>
+
+    <div class="content">
+
+        <div class="riddle">
+            I hold things tight without using hands,<br>
+            Metal friends never escape my command,<br>
+            Near your place of rest I quietly stay,<br>
+            Search around me and you'll find the way.<br><br>
+
+            A hidden treasure waits nearby. 🔑
+        </div>
+
+        <input
+            type="text"
+            id="answer"
+            placeholder="Enter Secret Code">
+
+        <button onclick="checkAnswer()">
+            🔓 Unlock Next Stage
+        </button>
+
+        <p id="msg"></p>
+
+    </div>
+
+    <div class="footer">
+        Treasure Hunt Adventure
+    </div>
+
+</div>
+
+<script>
+
+const correctAnswer = "lock";
+
+function checkAnswer(){
+
+    let userAnswer =
+    document.getElementById("answer")
+    .value
+    .trim()
+    .toLowerCase();
+
+    let msg =
+    document.getElementById("msg");
+
+    if(userAnswer === correctAnswer){
+
+        msg.innerHTML =
+        "✅ Correct! Stage 8 Unlocked.";
+
+        msg.style.color = "green";
+
+        setTimeout(()=>{
+            window.location.href = "stage8.html";
+        },1500);
+
+    }else{
+
+        msg.innerHTML =
+        "❌ Wrong Answer! Search carefully.";
+
+        msg.style.color = "red";
+    }
+}
+
+</script>
+
+</body>
+</html>

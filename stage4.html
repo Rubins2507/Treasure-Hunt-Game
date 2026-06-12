@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 4 - Riddle Challenge</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:550px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.header{
+    background:linear-gradient(135deg,#7c3aed,#5b21b6);
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.header h2{
+    margin-bottom:5px;
+}
+
+.content{
+    padding:30px;
+    text-align:center;
+}
+
+.riddle{
+    background:#f8fafc;
+    border-left:5px solid #7c3aed;
+    padding:20px;
+    border-radius:15px;
+    line-height:1.8;
+    font-size:18px;
+    color:#334155;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:2px solid #cbd5e1;
+    border-radius:12px;
+    font-size:18px;
+    text-align:center;
+}
+
+input:focus{
+    outline:none;
+    border-color:#7c3aed;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#7c3aed;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+#msg{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    color:#64748b;
+    font-size:14px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="header">
+        <h2>🔓 STAGE 4</h2>
+        <p>Riddle Challenge</p>
+    </div>
+
+    <div class="content">
+
+        <div class="riddle">
+            I stay above your head all day,<br>
+            I have three arms but cannot hold anything,<br>
+            I move in circles but never travel anywhere.<br>
+            On my body, a secret name waits for you.
+        </div>
+
+        <input
+            type="text"
+            id="answer"
+            placeholder="Enter Secret Name">
+
+        <button onclick="checkAnswer()">
+            Submit Answer
+        </button>
+
+        <p id="msg"></p>
+
+    </div>
+
+    <div class="footer">
+        Treasure Hunt Challenge
+    </div>
+
+</div>
+
+<script>
+
+const correctAnswer = "usha";
+
+function checkAnswer(){
+
+    let userAnswer =
+    document.getElementById("answer")
+    .value
+    .trim()
+    .toLowerCase();
+
+    let msg =
+    document.getElementById("msg");
+
+    if(userAnswer === correctAnswer){
+
+        msg.innerHTML =
+        "✅ Correct! Stage 5 Unlocked.";
+
+        msg.style.color = "green";
+
+        setTimeout(()=>{
+            window.location.href = "stage5.html";
+        },1500);
+
+    }else{
+
+        msg.innerHTML =
+        "❌ Wrong Answer! Read the riddle carefully.";
+
+        msg.style.color = "red";
+    }
+}
+
+</script>
+
+</body>
+</html>

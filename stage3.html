@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 3 - Hidden Object Hunt</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:500px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.header{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+.header h2{
+    margin-bottom:5px;
+}
+
+.image-box{
+    text-align:center;
+    padding:20px;
+}
+
+.image-box img{
+    width:180px;
+    height:180px;
+    object-fit:contain;
+    border-radius:15px;
+}
+
+.content{
+    padding:25px;
+    text-align:center;
+}
+
+.clue{
+    background:#f1f5f9;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:20px;
+    color:#334155;
+    line-height:1.6;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:2px solid #cbd5e1;
+    border-radius:12px;
+    font-size:18px;
+    text-align:center;
+}
+
+input:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+}
+
+#msg{
+    margin-top:18px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    color:#64748b;
+    font-size:14px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="header">
+        <h2>🔓 STAGE 3</h2>
+        <p>Hidden Object Hunt</p>
+    </div>
+
+    <div class="image-box">
+        <img src="pen.jpeg" alt="Hidden Pen">
+    </div>
+
+    <div class="content">
+
+        <div class="clue">
+            🕵️ Find the hidden pen inside your room.<br><br>
+            Inside the pen there is a secret code written on a paper.<br><br>
+            Enter the code below to unlock the next stage.<br><br>
+            location:"Find the Biriyani box"
+        </div>
+
+        <input type="text"
+               id="code"
+               placeholder="Enter Secret Code">
+
+        <button onclick="checkCode()">
+            🚀 Unlock Next Stage
+        </button>
+
+        <p id="msg"></p>
+
+    </div>
+
+    <div class="footer">
+        Treasure Hunt Challenge
+    </div>
+
+</div>
+
+<script>
+
+const secretCode = "2507";
+
+function checkCode(){
+
+    let userCode =
+    document.getElementById("code").value.trim();
+
+    let msg =
+    document.getElementById("msg");
+
+    if(userCode === secretCode){
+
+        msg.innerHTML =
+        "✅ Correct Code! Stage 4 Unlocked.";
+
+        msg.style.color = "green";
+
+        setTimeout(()=>{
+            window.location.href = "stage4.html";
+        },1500);
+
+    }else{
+
+        msg.innerHTML =
+        "❌ Wrong Code! Search Again.";
+
+        msg.style.color = "red";
+    }
+}
+
+</script>
+
+</body>
+</html>

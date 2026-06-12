@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle Stage 2</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#111827,#1e293b);
+    font-family:Segoe UI,sans-serif;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:500px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+img{
+    width:250px;
+    margin:15px 0;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    text-align:center;
+    border:2px solid #ccc;
+    border-radius:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#msg{
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <h2>🔓 Stage 2</h2>
+
+    <p>
+        Count all triangles in the figure below.
+        Enter the total number of triangles.
+    </p>
+
+    <img src="triangle.png" alt="Triangle Puzzle">
+
+    <input type="number" id="answer"
+           placeholder="How many triangles?">
+
+    <button onclick="checkAnswer()">
+        Submit
+    </button>
+
+    <div id="msg"></div>
+
+</div>
+
+<script>
+
+const correctAnswer = 13; // Change if needed
+
+function checkAnswer(){
+
+    let userAnswer =
+    Number(document.getElementById("answer").value);
+
+    let msg =
+    document.getElementById("msg");
+
+    if(userAnswer === correctAnswer){
+
+        msg.innerHTML =
+        "✅ Correct! Stage 3 Unlocked.";
+
+        msg.style.color = "green";
+
+        setTimeout(()=>{
+            window.location.href="stage3.html";
+        },1500);
+
+    }else{
+
+        msg.innerHTML =
+        "❌ Wrong Answer. Count carefully!";
+
+        msg.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
